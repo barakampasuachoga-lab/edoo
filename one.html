@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mukembi - E-Commerce Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Universal Reset and Fonts */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+            position: relative; 
+        }
+        
+        /* Watermark */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://via.placeholder.com/300x200/cccccc/ffffff?text=WATERMARK');
+            background-repeat: repeat;
+            background-size: 150px;
+            opacity: 0.05; 
+            z-index: -1; 
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            padding: 40px 0 20px;
+            font-size: 2em;
+            font-weight: 600;
+            color: #1e3c72;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background-color: #1e3c72; 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #e67e22; 
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #ffffff; 
+            margin-left: 25px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #f1c40f;
+        }
+
+        .cart-btn {
+            background-color: #e67e22; 
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .cart-btn:hover {
+            background-color: #d35400; 
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 20px 0 60px;
+        }
+
+        .product-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: center;
+            padding: 20px;
+            transition: transform 0.3s ease;
+            position: relative; 
+            z-index: 1; 
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .product-name {
+            font-size: 1.2em;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .product-price {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: #e67e22;
+            margin-bottom: 15px;
+        }
+
+        .add-to-cart {
+            background-color: #e67e22;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background-color: #d35400;
+        }
+
+        /* Location & Footer */
+        .location-section {
+            background-color: #ffffff;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid #eee;
+        }
+
+        footer {
+            background-color: #1e3c72;
+            color: #f8f9fa;
+            padding: 40px 0 10px;
+        }
+
+        .map-container {
+            margin-top: 20px;
+        }
+
+        .map-link {
+            display: inline-block;
+            margin: 15px 0;
+            color: #e67e22;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .map-link:hover {
+            text-decoration: underline;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .footer-about, .footer-links {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin: 8px 0;
+        }
+
+        .footer-links a {
+            color: #f8f9fa;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #3a5a80;
+            font-size: 0.9em;
+        }
+
+        /* Cart Modal */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.7);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto;
+            padding: 25px;
+            border: 1px solid #888;
+            width: 90%; 
+            max-width: 500px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .close-btn {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close-btn:hover,
+        .close-btn:focus {
+            color: #000;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        #cart-items {
+            list-style: none;
+            padding: 0;
+            margin-top: 15px;
+        }
+
+        #cart-items li {
+            padding: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 500;
+            border-bottom: 1px solid #eee;
+        }
+
+        #cart-items li:last-child {
+            border-bottom: none;
+        }
+        
+        .empty-cart-message {
+            text-align: center;
+            color: #e67e22;
+            padding: 20px;
+            font-style: italic;
+        }
+
+        #cart-total-price {
+            font-size: 1.4em;
+            font-weight: 700;
+            margin-top: 20px;
+            text-align: right;
+            border-top: 2px solid #1e3c72;
+            padding-top: 10px;
+            color: #1e3c72;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9);}
+            to { opacity: 1; transform: scale(1);}
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 15px;
+            }
+
+            .nav-links {
+                margin-top: 10px;
+            }
+
+            .nav-links a {
+                margin: 0 10px;
+                display: inline-block;
+            }
+
+            .modal-content {
+                margin: 20% auto;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="shopping-cart-modal" class="cart-modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>🛒 Your Shopping Cart</h2>
+            <ul id="cart-items"></ul>
+            <p id="cart-total-price"></p>
+            <button class="add-to-cart" style="width: 100%; margin-top: 20px;">Proceed to Checkout</button>
+        </div>
+    </div>
+    
+    <header class="navbar">
+        <div class="logo">Mukembi</div>
+        <nav class="nav-links">
+            <a href="#">Home</a>
+            <a href="#products">Shop</a>
+            <a href="#contact">Contact</a>
+            <a href="#about-us-section">About</a>
+        </nav>
+        <button id="open-cart-btn" class="cart-btn" aria-label="Shopping Cart">
+            🛒 Cart (<span id="cart-count">0</span>)
+        </button>
+    </header>
+
+    <main class="container">
+        <h2 id="products" class="section-title">Featured Products</h2>
+        <div class="product-grid">
+            
+            <div class="product-card" data-name="Red Cotton T-Shirt" data-price="1500">
+                <img src="https://via.placeholder.com/300x200?text=T-Shirt" alt="Red Cotton T-Shirt" class="product-image">
+                <h3 class="product-name">Red Cotton T-Shirt</h3>
+                <p class="product-price">KSh 1,500</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-name="Wireless Bluetooth Earbuds" data-price="4500">
+                <img src="https://via.placeholder.com/300x200?text=Earbuds" alt="Wireless Bluetooth Earbuds" class="product-image">
+                <h3 class="product-name">Wireless Bluetooth Earbuds</h3>
+                <p class="product-price">KSh 4,500</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-name="Stainless Steel Water Bottle" data-price="2000">
+                <img src="https://via.placeholder.com/300x200?text=Water+Bottle" alt="Stainless Steel Water Bottle" class="product-image">
+                <h3 class="product-name">Stainless Steel Water Bottle</h3>
+                <p class="product-price">KSh 2,000</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-name="Leather Wallet" data-price="3000">
+                <img src="https://via.placeholder.com/300x200?text=Wallet" alt="Leather Wallet" class="product-image">
+                <h3 class="product-name">Leather Wallet</h3>
+                <p class="product-price">KSh 3,000</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-name="Organic Coffee Beans" data-price="1200">
+                <img src="https://via.placeholder.com/300x200?text=Coffee+Beans" alt="Organic Coffee Beans" class="product-image">
+                <h3 class="product-name">Organic Coffee Beans</h3>
+                <p class="product-price">KSh 1,200</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-name="LED Desk Lamp" data-price="2500">
+                <img src="https://via.placeholder.com/300x200?text=Desk+Lamp" alt="LED Desk Lamp" class="product-image">
+                <h3 class="product-name">LED Desk Lamp</h3>
+                <p class="product-price">KSh 2,500</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+        </div>
+    </main>
+
+    <section id="contact" class="location-section">
+        <h2 class="section-title">Our Physical Location</h2>
+        <p>Find us in <strong>Embu, Kenya</strong> 🇰🇪</p>
+        <a href="https://maps.app.goo.gl/gGzK72W1M8p7h9xXA" target="_blank" class="map-link">
+            Open Location on Google Maps
+        </a>
+        <div class="map-container">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15957.519010839257!2d37.44754877479482!3d-0.5303250912185593!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1829e06c1386762b%3A0x86134b223c2ed4ed!2sEmbu!5e0!3m2!1sen!2ske!4v1700000000000!5m2!1sen!2ske"
+                width="100%"
+                height="300"
+                style="border:0;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div id="about-us-section" class="footer-about">
+                <h3>About Us</h3>
+                <p>We are dedicated to bringing high-quality, sustainable products to our community. Our mission is to combine great value with a positive impact, fostering both style and responsibility.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Shipping Info</a></li>
+                    <li><a href="#">Returns</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2025 Mukembi. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cartCountElement = document.getElementById('cart-count');
+            const addToCartButtons = document.querySelectorAll('.add-to-cart');
+            const cartModal = document.getElementById('shopping-cart-modal');
+            const openCartBtn = document.getElementById('open-cart-btn');
+            const closeCartBtn = cartModal.querySelector('.close-btn');
+            const cartItemsList = document.getElementById('cart-items');
+            const cartTotalPriceElement = document.getElementById('cart-total-price');
+
+            let cart = [];
+
+            const formatPrice = (amount) => {
+                return 'KSh ' + amount.toLocaleString();
+            };
+
+            const updateCartCount = () => {
+                const totalItems = cart.reduce((total, item) => total + item.count, 0);
+                cartCountElement.textContent = totalItems;
+                return totalItems;
+            };
+
+            const renderCartItems = () => {
+                cartItemsList.innerHTML = '';
+                let totalPrice = 0;
+
+                if (cart.length === 0) {
+                    cartItemsList.innerHTML = '<p class="empty-cart-message">Your cart is empty! Start shopping. 🛍️</p>';
+                    cartTotalPriceElement.textContent = 'KSh 0';
+                    return;
+                }
+
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.count;
+                    totalPrice += itemTotal;
+                    
+                    const listItem = document.createElement('li');
+                    listItem.innerHTML = `
+                        <span>${item.name} (x${item.count})</span>
+                        <span>${formatPrice(itemTotal)}</span>
+                    `;
+                    cartItemsList.appendChild(listItem);
+                });
+
+                cartTotalPriceElement.textContent = `Total: ${formatPrice(totalPrice)}`;
+            };
+            
+            const addItemToCart = (productName, productPrice) => {
+                const existingItem = cart.find(item => item.name === productName);
+
+                if (existingItem) {
+                    existingItem.count += 1;
+                } else {
+                    cart.push({ name: productName, price: productPrice, count: 1 });
+                }
+
+                updateCartCount();
+                alert(`${productName} added to cart!`);
+            };
+
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', (event) => {
+                    const card = event.target.closest('.product-card');
+                    const name = card.dataset.name;
+                    const price = parseFloat(card.dataset.price); 
+                    
+                    addItemToCart(name, price);
+
+                    const originalText = button.textContent;
+                    button.textContent = 'Added! 👍';
+                    button.disabled = true;
+
+                    setTimeout(() => {
+                        button.textContent = originalText;
+                        button.disabled = false;
+                    }, 1000);
+                });
+            });
+
+            openCartBtn.addEventListener('click', () => {
+                renderCartItems();
+                cartModal.style.display = 'block';
+            });
+
+            closeCartBtn.addEventListener('click', () => {
+                cartModal.style.display = 'none';
+            });
+
+            window.addEventListener('click', (event) => {
+                if (event.target === cartModal) {
+                    cartModal.style.display = 'none';
+                }
+            });
+
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>
